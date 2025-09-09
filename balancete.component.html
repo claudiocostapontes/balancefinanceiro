@@ -1,0 +1,28 @@
+<h3>Balancete Financeiro</h3>
+<div class="tabela-container">
+    <table>
+        <thead>
+            <tr>
+                <th>Data</th>
+                <th>Discriminação/Atividade</th>
+                <th>Débitos (GOB)</th>
+                <th>Crédito</th>
+                <th>Saldo</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let lancamento of lancamentos">
+                <td>{{ lancamento.data }}</td>
+                <td>{{ lancamento.discriminacao }}</td>
+                <td>{{ lancamento.debitoGob }}</td>
+                <td>{{ lancamento.credito }}</td>
+                <td>{{ lancamento.saldo }}</td>
+                <td>
+                    <button (click)="editar(lancamento)">Editar</button>
+                    <button (click)="deletar(lancamento.id)">Deletar</button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>

@@ -1,0 +1,31 @@
+<h2>Planilha de Dados</h2>
+<form (ngSubmit)="salvarItem()">
+  <input type="text" [(ngModel)]="item.nome" name="nome" placeholder="Nome">
+  <input type="number" [(ngModel)]="item.quantidade" name="quantidade" placeholder="Quantidade">
+  <input type="number" [(ngModel)]="item.valor" name="valor" placeholder="Valor">
+  <button type="submit">Salvar</button>
+</form>
+
+<table>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Nome</th>
+      <th>Quantidade</th>
+      <th>Valor</th>
+      <th>Ações</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let item of itens">
+      <td>{{ item.id }}</td>
+      <td>{{ item.nome }}</td>
+      <td>{{ item.quantidade }}</td>
+      <td>{{ item.valor }}</td>
+      <td>
+        <button (click)="editarItem(item)">Editar</button>
+        <button (click)="deletarItem(item.id)">Deletar</button>
+      </td>
+    </tr>
+  </tbody>
+</table>
